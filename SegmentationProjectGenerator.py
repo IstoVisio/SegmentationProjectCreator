@@ -71,7 +71,7 @@ def main(projectPath: str):
         newProjectTiffPath = os.path.join(tiffPath, "Mask_" + str(mask + 1))
         if not os.path.isdir(newProjectTiffPath):
             os.mkdir(newProjectTiffPath)
-        # Write each channel as a separate image because I can't figure out how to write a 4 channel tiff taht is recognized in syGlass
+        # Write each channel as a separate image because I can't figure out how to write a 4 channel tiff that is recognized in syGlass
         imagePaths = []
         for channel in range(maskedCustomBlock.shape[-1]):
             imagePath = os.path.join(newProjectTiffPath, f"Image_{channel}.tiff")
@@ -82,8 +82,8 @@ def main(projectPath: str):
     print(f"Successfully created {successfulProjectCount} new sub-projects")
     
 """ 
-image paths is a list of channels 
-settings only uses the voxel dimensions and voxel unit
+imagePaths is a list of channels 
+settings only overrides the voxel dimensions and voxel unit
 """ 
 from typing import Union
 def create_project(imagePaths, projectPath: str, projectName: str, settings: Union[sy.ProjectCreationSettings, None] = None):
